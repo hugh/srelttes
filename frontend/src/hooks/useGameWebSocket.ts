@@ -50,6 +50,10 @@ export function useGameWebSocket({
           setGameState(message.data);
           onGameStarted?.(message.data);
           break;
+        case 'dice_rolled':
+          console.log('Dice rolled:', message.data);
+          // Game state will be updated by the following game_state message
+          break;
         case 'error':
           onError?.(message.data?.message || 'Unknown error');
           break;
@@ -104,12 +108,20 @@ export function useGameWebSocket({
     });
   }, [sendMessage]);
 
+  const rollDice = useCallback(() => {
+    sendMessage({
+      type: 'roll_dice',
+      data: {},
+    });
+  }, [sendMessage]);
+
   return {
     isConnected,
     gameState,
     joinGame,
     startGame,
     requestState,
+    rollDice,
     sendMessage,
   };
 }

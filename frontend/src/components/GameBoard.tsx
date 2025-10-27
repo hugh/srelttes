@@ -6,12 +6,14 @@ interface GameBoardProps {
   gameState: GameState;
   currentPlayerId: string;
   onLeave: () => void;
+  onRollDice: () => void;
 }
 
-export function GameBoard({ gameState, currentPlayerId, onLeave }: GameBoardProps) {
+export function GameBoard({ gameState, currentPlayerId, onLeave, onRollDice }: GameBoardProps) {
   const currentPlayer = gameState.players.find(p => p.id === currentPlayerId);
   const activePlayer = gameState.players[gameState.current_player_index];
   const isMyTurn = activePlayer?.id === currentPlayerId;
+  const hasRolled = gameState.dice_roll !== null;
 
   return (
     <div className="game-board">
@@ -98,7 +100,12 @@ export function GameBoard({ gameState, currentPlayerId, onLeave }: GameBoardProp
         {/* Right sidebar - Current player's hand */}
         {currentPlayer && (
           <div className="player-hand-sidebar">
-            <PlayerHand player={currentPlayer} isMyTurn={isMyTurn} />
+            <PlayerHand
+              player={currentPlayer}
+              isMyTurn={isMyTurn}
+              hasRolled={hasRolled}
+              onRollDice={onRollDice}
+            />
           </div>
         )}
       </div>

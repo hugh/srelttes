@@ -93,6 +93,14 @@ class GameState:
         self.current_player_index = (self.current_player_index + 1) % len(self.players)
         self.dice_roll = None
 
+    def roll_dice(self) -> tuple:
+        """Roll two dice and return the result."""
+        import random
+        die1 = random.randint(1, 6)
+        die2 = random.randint(1, 6)
+        self.dice_roll = (die1, die2)
+        return self.dice_roll
+
     def to_dict(self):
         """Convert game state to dictionary for serialization."""
         return {

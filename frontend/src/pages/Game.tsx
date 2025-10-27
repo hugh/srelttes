@@ -29,6 +29,7 @@ export function Game() {
     gameState,
     joinGame,
     startGame,
+    rollDice,
   } = useGameWebSocket({
     roomId,
     playerId,
@@ -115,6 +116,7 @@ export function Game() {
       gameState={gameState}
       currentPlayerId={playerId}
       onLeave={handleLeaveRoom}
+      onRollDice={rollDice}
     />
   );
 }

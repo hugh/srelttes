@@ -109,8 +109,45 @@ class GameRoom:
                     "data": self.game_state.to_dict()
                 }))
 
+            elif msg_type == "roll_dice":
+                # Only the current player can roll dice
+                current_player = self.game_state.get_current_player()
+                if not current_player or current_player.id != player_id:
+                    await websocket.send_text(json.dumps({
+                        "type": "error",
+                        "data": {"message": "Not your turn"}
+                    }))
+                    return
+
+                # Can't roll if already rolled this turn
+                if self.game_state.dice_roll is not None:
+                    await websocket.send_text(json.dumps({
+                        "type": "error",
+                        "data": {"message": "Already rolled this turn"}
+                    }))
+                    return
+
+                # Roll the dice
+                dice_result = self.game_state.roll_dice()
+
+                # Broadcast the dice roll to all players
+                await self.broadcast({
+                    "type": "dice_rolled",
+                    "data": {
+                        "player_id": player_id,
+                        "dice": dice_result,
+                        "total": sum(dice_result)
+                    }
+                })
+
+                # Send updated game state to all players
+                await self.broadcast({
+                    "type": "game_state",
+                    "data": self.game_state.to_dict()
+                })
+
             # Add more message types as we develop game features
-            # e.g., "roll_dice", "build_settlement", "trade", etc.
+            # e.g., "build_settlement", "trade", etc.
 
 
 @app.get("/")

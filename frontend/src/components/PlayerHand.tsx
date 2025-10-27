@@ -4,6 +4,8 @@ import './PlayerHand.css';
 interface PlayerHandProps {
   player: Player;
   isMyTurn: boolean;
+  hasRolled: boolean;
+  onRollDice: () => void;
 }
 
 const RESOURCE_ICONS: Record<string, string> = {
@@ -22,7 +24,7 @@ const RESOURCE_COLORS: Record<string, string> = {
   ore: '#708090',
 };
 
-export function PlayerHand({ player, isMyTurn }: PlayerHandProps) {
+export function PlayerHand({ player, isMyTurn, hasRolled, onRollDice }: PlayerHandProps) {
   const totalResources = Object.values(player.resources).reduce((a, b) => a + b, 0);
 
   return (
@@ -53,8 +55,12 @@ export function PlayerHand({ player, isMyTurn }: PlayerHandProps) {
         <h4>Actions</h4>
         {isMyTurn ? (
           <div className="action-buttons">
-            <button className="action-btn" disabled>
-              🎲 Roll Dice
+            <button
+              className="action-btn"
+              onClick={onRollDice}
+              disabled={hasRolled}
+            >
+              🎲 Roll Dice {hasRolled && '✓'}
             </button>
             <button className="action-btn" disabled>
               🏠 Build Settlement

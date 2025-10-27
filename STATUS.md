@@ -1,6 +1,6 @@
 # Project Status and Next Steps
 
-**Last Updated:** 2025-10-26
+**Last Updated:** 2025-10-27
 **Project:** Srelttes - Multiplayer Board Game
 **Current Branch:** development
 
@@ -49,12 +49,20 @@
    - Game phases (waiting, setup, playing, finished)
    - Building tracking (settlements, roads, cities)
 
-7. **Game Board Screen (UI Only)**
+7. **Game Board Screen**
    - Turn indicator showing current player
    - Player sidebar with stats
    - Player hand showing resources
-   - Action buttons (disabled - not implemented yet)
+   - Dice rolling UI and backend implementation
    - Placeholder for hex board
+
+8. **Dice Rolling (NEW!)** ✨
+   - Backend: `roll_dice()` method in GameState generates two random dice (1-6)
+   - Backend: WebSocket handler validates turn and prevents double-rolling
+   - Frontend: Roll Dice button enabled only on your turn
+   - Frontend: Button shows checkmark after rolling and becomes disabled
+   - Frontend: Dice result displayed prominently in turn indicator
+   - Real-time: All players see dice results instantly via WebSocket
 
 ## Current Status
 
@@ -66,6 +74,8 @@
 - Players can join rooms
 - Game state synchronizes between clients
 - Room persistence (in memory, lost on server restart)
+- **Dice rolling** - Players can roll dice on their turn
+- Dice results broadcast to all players in real-time
 
 ### 🐛 Recently Fixed Issues
 
@@ -85,13 +95,13 @@
    - State lost when backend restarts
    - No database persistence
 
-3. **No Game Mechanics Yet**
-   - Can't actually play the game
-   - No dice rolling
-   - No resource distribution
-   - No building placement
-   - No trading
-   - No win conditions
+3. **Limited Game Mechanics**
+   - ✅ Dice rolling works!
+   - ❌ No resource distribution (next priority!)
+   - ❌ No building placement
+   - ❌ No trading
+   - ❌ No win conditions
+   - ❌ No board generation yet
 
 ## Project Structure
 
@@ -127,7 +137,7 @@ This starts:
 - Backend: http://localhost:8787
 - Frontend: http://localhost:5173
 
-### Test Multiplayer
+### Test Multiplayer & Dice Rolling
 
 1. Open http://localhost:5173 in two browser windows
 2. Create room in window 1 (e.g., player "Alice")
@@ -135,26 +145,38 @@ This starts:
 4. Join room in window 2 (e.g., player "Bob")
 5. See Bob appear in Alice's lobby in real-time
 6. Click "Start Game" in window 1
+7. **NEW: Test Dice Rolling**
+   - First player (Alice) will see an enabled "Roll Dice" button
+   - Click the button to roll dice
+   - Both players will see the dice result appear in the turn indicator (e.g., "🎲 Rolled: 3 + 5 = 8")
+   - The button will show a checkmark (✓) and become disabled after rolling
+   - Second player (Bob) cannot roll - button is disabled (not their turn)
 
 ## Next Steps / Roadmap
 
 ### Priority 1: Core Game Mechanics
 
-1. **Implement Dice Rolling**
-   - Add dice roll button to backend
-   - Display dice result in UI
-   - Update turn flow
+1. ~~**Implement Dice Rolling**~~ ✅ **COMPLETE!**
+   - ✅ Add dice roll button to backend
+   - ✅ Display dice result in UI
+   - ✅ Update turn flow
 
-2. **Resource Distribution**
+2. **Resource Distribution** ⬅️ **NEXT TASK**
    - Distribute resources based on dice roll
    - Update player resource counts
    - Sync to all clients
+   - **How it should work:**
+     - When player rolls dice, calculate the total (e.g., 8)
+     - Find all hexes with number token matching the roll
+     - For each hex, give resources to players with settlements/cities adjacent to that hex
+     - Update and broadcast player resource counts
 
 3. **Basic Board Generation**
    - Generate hex tiles with resources
    - Assign number tokens (2-12)
    - Place robber
    - Display in UI
+   - **Note:** For testing resource distribution, we can use a hardcoded simple board first
 
 ### Priority 2: Building & Actions
 
