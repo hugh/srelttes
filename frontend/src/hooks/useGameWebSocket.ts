@@ -61,15 +61,16 @@ export function useGameWebSocket({
       onError?.('Connection error');
     };
 
-    ws.onclose = () => {
-      console.log('WebSocket disconnected');
+    ws.onclose = (event) => {
+      console.log('WebSocket disconnected', event.code, event.reason);
       setIsConnected(false);
     };
 
     return () => {
+      console.log('Cleaning up WebSocket connection');
       ws.close();
     };
-  }, [roomId, onGameState, onPlayerJoined, onGameStarted, onError]);
+  }, [roomId]);
 
   const sendMessage = useCallback((message: WebSocketMessage) => {
     if (wsRef.current && wsRef.current.readyState === WebSocket.OPEN) {

@@ -163,8 +163,13 @@ async def websocket_endpoint(websocket: WebSocket, room_id: str):
             await room.handle_message(websocket, data)
 
     except WebSocketDisconnect:
-        room.connections.remove(websocket)
+        if websocket in room.connections:
+            room.connections.remove(websocket)
         # Could add cleanup logic here (e.g., remove player from game)
+    except Exception as e:
+        print(f"WebSocket error: {e}")
+        if websocket in room.connections:
+            room.connections.remove(websocket)
 
 
 @app.get("/health")

@@ -34,17 +34,27 @@ export function Game() {
     playerId,
     onGameState: (state: GameState) => {
       console.log('Game state updated:', state);
+      setError(''); // Clear any previous errors
     },
     onPlayerJoined: (data) => {
       console.log('Player joined:', data);
+      setError(''); // Clear any previous errors
     },
     onGameStarted: (state: GameState) => {
       console.log('Game started!', state);
+      setError(''); // Clear any previous errors
     },
     onError: (message) => {
       setError(message);
     },
   });
+
+  // Clear error when connection is established
+  useEffect(() => {
+    if (isConnected) {
+      setError('');
+    }
+  }, [isConnected]);
 
   // Auto-join when connected
   useEffect(() => {
@@ -57,7 +67,7 @@ export function Game() {
       joinGame(playerName, availableColor);
       setHasJoined(true);
     }
-  }, [isConnected, hasJoined, playerName, gameState, joinGame]);
+  }, [isConnected, hasJoined, playerName]);
 
   const handleStartGame = () => {
     startGame();
