@@ -1,0 +1,17 @@
+name = "settlers-backend"
+main = "src/index.py"
+compatibility_date = "2024-10-01"
+
+[build]
+command = ""
+
+[[durable_objects.bindings]]
+name = "GAME_ROOM"
+class_name = "GameRoom"
+
+[[migrations]]
+tag = "v1"
+new_classes = ["GameRoom"]
+
+[env.production]
+name = "settlers-backend-production"
