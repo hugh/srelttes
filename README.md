@@ -1,12 +1,12 @@
-# Settlers Multiplayer Game
+# Srelttes Multiplayer Game
 
-A serverless multiplayer implementation of Settlers, built with React and Python.
+A serverless multiplayer implementation of Srelttes, built with React and Python.
 
 ## Features
 
 - **Real-time multiplayer gameplay** via WebSockets
 - **Dual backend architecture** for flexible development and deployment
-- **Settlers game mechanics** - board, resources, building, trading
+- **Srelttes game mechanics** - board, resources, building, trading
 - **Responsive web UI** built with React
 
 ## Tech Stack

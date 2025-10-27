@@ -88,6 +88,6 @@ async def on_fetch(request, env):
     headers.set("Access-Control-Allow-Origin", "*")
 
     return Response.new(
-        '{"message": "Settlers Game API", "version": "0.1.0"}',
+        '{"message": "Srelttes Game API", "version": "0.1.0"}',
         to_js({"headers": headers})
     )

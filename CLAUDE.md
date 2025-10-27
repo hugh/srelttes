@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-A serverless multiplayer implementation of the Settlers board game using React frontend and Python backend.
+A serverless multiplayer implementation of the Srelttes board game using React frontend and Python backend.
 
 **Dual Backend Architecture:**
 - **Local Development**: FastAPI backend (runs entirely locally, no cloud dependencies)

@@ -1,5 +1,5 @@
 """
-Game logic for Settlers.
+Game logic for Srelttes.
 This module contains the core game rules and state management.
 """
 
@@ -34,7 +34,7 @@ class Player:
 
 
 class GameState:
-    """Manages the state of a Settlers game."""
+    """Manages the state of a Srelttes game."""
 
     def __init__(self, room_id: str):
         self.room_id = room_id

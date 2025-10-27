@@ -36,7 +36,7 @@ export function Landing() {
   return (
     <div className="landing">
       <div className="landing-container">
-        <h1>🎲 Settlers</h1>
+        <h1>🎲 Srelttes</h1>
         <p className="subtitle">Multiplayer Board Game</p>
 
         <div className="tabs">

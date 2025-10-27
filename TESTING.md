@@ -1,4 +1,4 @@
-# Testing the Settlers Game
+# Testing the Srelttes Game
 
 ## What's Been Built
 
@@ -100,6 +100,6 @@ Visit these URLs to verify the backend:
 
 1. **Implement dice rolling** - Add backend logic and wire up the button
 2. **Resource distribution** - Give players resources based on dice roll
-3. **Build the hex board** - Render actual Settlers board with tiles
+3. **Build the hex board** - Render actual Srelttes board with tiles
 4. **Building placement** - Allow players to place settlements and roads
 5. **Trading system** - Player-to-player and bank trades

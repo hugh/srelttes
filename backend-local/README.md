@@ -1,4 +1,4 @@
-# Settlers Backend (Local Development)
+# Srelttes Backend (Local Development)
 
 Local Python backend using FastAPI. Runs entirely locally without cloud dependencies.
 

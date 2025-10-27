@@ -1,5 +1,5 @@
 """
-Local development server for Settlers game.
+Local development server for Srelttes game.
 Mimics Cloudflare Workers + Durable Objects architecture.
 
 LIMITATIONS vs Cloudflare:
@@ -22,7 +22,7 @@ import json
 import asyncio
 from game_logic import GameState
 
-app = FastAPI(title="Settlers Game API (Local)")
+app = FastAPI(title="Srelttes Game API (Local)")
 
 # CORS for local development
 app.add_middleware(
@@ -117,7 +117,7 @@ class GameRoom:
 async def root():
     """API info endpoint."""
     return {
-        "message": "Settlers Game API (Local Development)",
+        "message": "Srelttes Game API (Local Development)",
         "version": "0.1.0",
         "mode": "local",
         "note": "This is the local development backend. Use Cloudflare Workers for production."

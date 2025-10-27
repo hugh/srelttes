@@ -17,7 +17,7 @@ export function GameBoard({ gameState, currentPlayerId, onLeave }: GameBoardProp
     <div className="game-board">
       <div className="game-header">
         <div className="game-info">
-          <h1>🎲 Settlers</h1>
+          <h1>🎲 Srelttes</h1>
           <span className="room-id">Room: {gameState.room_id}</span>
         </div>
         <div className="game-status">
@@ -89,7 +89,7 @@ export function GameBoard({ gameState, currentPlayerId, onLeave }: GameBoardProp
               <h2>🗺️ Game Board</h2>
               <p>Board visualization coming soon!</p>
               <p className="hint">
-                The hex-based board with resources, settlements, and roads will be displayed here.
+                The hex-based board with resources, settlements, cities, and roads will be displayed here.
               </p>
             </div>
           </div>

@@ -1,8 +1,8 @@
 #!/bin/bash
 
-# Start local development environment for Settlers game
+# Start local development environment for Srelttes game
 
-echo "🎲 Starting Settlers Local Development Environment"
+echo "🎲 Starting Srelttes Local Development Environment"
 echo ""
 
 # Check if Python virtual environment exists

@@ -1,4 +1,4 @@
-# Settlers Backend
+# Srelttes Backend
 
 Cloudflare Workers backend written in Python with Durable Objects for game state management.
 
